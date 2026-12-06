@@ -1,8 +1,5 @@
-# Astroship
-An iPhone Duo turn based local and online multiplayer battle game with a three (two on standard iPhone) dimensional grid.
-<br><br>
+# Tigermach Pro Product Requirements Document Table of Contents
 
-## Product Requirement Document Table of Contents:
 ### 1	[Document Purpose](#sec-1-document-purpose)
 ### 1.1	[Requirement Identifiers](#sec-1-1-requirement-identifiers)
 ### 2	[Introduction](#sec-2-introduction)
@@ -27,12 +24,7 @@ An iPhone Duo turn based local and online multiplayer battle game with a three (
 Table 0 – Document version history <br>
 |Version |Date       |Author(s)     |Notes                                                                              |
 |--------|-----------|--------------|-----------------------------------------------------------------------------------|
-|A	     |2026-10-13 |Blaze Sanders |Initial document with skeleton based on Table of Contents                          |
-|B       |2026-10-30 |Blaze Sanders |First public open source version with new Sol-X assets and Swift code              |
-|C       |2026-11-08 |Meta Muse     |Added SOFT-006 to SOFT-025 on AI-Requirements branch merged to main by Blaze S     |
-|D       |2026-11-09 |Blaze Sanders |Rewrote ELEC Requirements branch & added hyperlinks to Table of Contents entries   |
-|E       |2026-11-11 |Meta Muse     |Rewrote INTE Requirements to be testable and added INTE-003 to INTE-012            |
-|F       |2026-11-24 |Blaze Sanders |Fully updated section 2, 2.1 & 2.2 with rough draft mermaid diagrams & intro text  |
+|A	     |2026-12-05 |Blaze Sanders |WIP: Initial fork of Sol-X template with Table of Contents skeleton                |
 
 <br><br>  
 
@@ -51,11 +43,11 @@ Table 1 – Local document acronyms and initialisms <br>
 
 <a id="sec-1-document-purpose" name="sec-1-document-purpose"></a>
 ### 1	Document Purpose 
-This document defines both the business and engineering requirements for Astroship, a multiplayer grid-based battle game.
+This document defines both the business and engineering requirements for Tigermach Pro, a TODO
 
 <a id="sec-1-1-requirement-identifiers" name="sec-1-1-requirement-identifiers"></a>
 #### 1.1	Requirement Identifier 
-Each requirement has a unique identifier according to the following structure: Domain-<Number>[Tag]{Author} (e.g. SYSA-001[QC]{Blaze S} = System Attribute #1 regarding Quality Control authored by Blaze Sanders). 
+Each requirement has a unique identifier according to the following structure: Domain-\<Number>[Tag]{Author} (e.g. SYSA-001[QC]{Blaze S} = System Attribute #1 regarding Quality Control authored by Blaze Sanders). TODO \<Number>
 
 Where Domain will be one of the following: CERT (certification), ELEC (electrical), MECH (mechanical), INTE (external interface), PROJ (project management), REGU (regulatory), SOFT (software), SYSA (system attribute). <br>
 
@@ -75,79 +67,40 @@ In expressing requirements, the following terminology will be used:
 
 <a id="sec-2-introduction" name="sec-2-introduction"></a>
 ### 2	Introduction
-Source code for all Apple OS can be found at https://github.com/Sol-X-LLC/Astroship-Apple-Apps 
-Any source code in this repo is only for small scale testing and as example documentation.
-
-### [Astroship Apple Pages Executive Summary](https://www.icloud.com/pages/063cvuTcUT6puJUHm1Mb2PhOQ) 
-
-### [Kickstarter Apple Number Budget](https://www.icloud.com/numbers/0a0JPLabwSvfug-6qehSEajww)
-
-Kickstarter Price: $4.00 per iPhone with local multiplayer (no online feature)
-Release Price: $0 with $4.69 upgrade to Astroship Pro for online multiplayer via a two week trial
-Jan 2028 Price: $8 per year 
-
-### [Linear Project Management Timeline](https://linear.app/consulting-jobs/project/astroship-1bd763eb79b5/overview):
-
-TestFlight Beta:
-* v2026.0: Minimally Viable Product with basis graphic, audio, and local single player game play loop.
-* v2026.1: Online play enabled with Game Center integration and accessibility features 
-
-Kickstarter Campaign:
-* ATP.fm podcast ad running Jan 14, 2027
-* Release daily post on Kickstarter for 30 days using prewritten blog
-* Release business model poll Jan 29 to get feedback on $8/year subscription 
-  
-App Store Public Release:
-* v2027.X: TODO
-<br><br>
-
+TODO
 
 <a id="sec-2-1-hardware-block-diagram" name="sec-2-1-hardware-block-diagram"></a>
 ### 2.1	Hardware Block Diagram
 
-TODO Dark or Custom Yellow https://mermaid.js.org/config/theming.html
+
 ```mermaid
 flowchart TB
-    Pencil["Apple Pencil<br/>Proposed stylus input"]
-
-    subgraph Duo["iPhone Duo — dual-screen concept"]
-        ScreenA["Display A"]
-        ScreenB["Display B"]
-        Posture["Hinge / posture detection"]
-        Layout["Mode-aware interface"]
-        Game["Battleship clone<br/>Board, targeting and game state"]
-
-        ScreenA <-->|"Display / touch"| Layout
-        ScreenB <-->|"Display / touch"| Layout
-        Posture --> Layout
-        Layout <--> Game
+    subgraph PerEye["Per eye"]
+        Cam["Eye Camera"]
+        Illum["Illumination"]
     end
+    
+    MCU["MCU & NPU"]
+    Disp["Display & Waveguide"]
+    BLE["BLE 5.0 module"]
+    Phone["Phone"]
+    IMU["IMU &<br/>Light sensor"]
+    Batt["Battery & PMIC"]
 
-    Pencil -.->|"If hardware supports Pencil"| Layout
-
-    subgraph Modes["Proposed mode configurations"]
-        Laptop[" Default Laptop L mode (swappable) <br/> Upper display: My Fleet Status <br/> Lower display: Targeting grid and UI Control"]
-        Tablet["iPad mode — unfolded <br/> Large targeting grid and UI control expanded board across both displays"]
-        Closed["Closed<br/> Just Targeting grid and UI Control"]
-    end
-
-    Layout --> Laptop
-    Layout --> Tablet
-    Layout --> Closed
-
-    classDef hardware fill:#eef2ff,stroke:#818cf8
-    classDef software fill:#f0fdfa,stroke:#2dd4bf
-    classDef mode fill:#fff7ed,stroke:#fb923c
-    class Pencil,ScreenA,ScreenB,Posture hardware
-    class Layout,Game software
-    class Laptop,Tablet,Closed mode
+    Cam --> MCU
+    Illum --> MCU
+    MCU --> Disp
+    MCU --> BLE
+    BLE -.-> Phone
+    MCU --- IMU
+    MCU --- Batt
 ```
 <br><br>
 
 
 <a id="sec-2-2-principle-functionality" name="sec-2-2-principle-functionality"></a>
 ### 2.2	Principle Functionality Explained
-You place your fleet on a 2D (or 3D using the Duo hinge) outer space skinned grid, call your shots with your finger or Apple Pencil (USB-C), and scan your opponents seven ship fleet before they find you. Only after you have scanned your opponent's entire fleet do you decide if peace or war is the final outcome (Star Trek style). Play online anywhere on or above Earth with a 0.5 Mbps of faster Wi-Fi, cellular or Starlink connection using Apple Game Center for bragging rights on the online leaderboard. 
+TODO
 
 <br><br>
 
